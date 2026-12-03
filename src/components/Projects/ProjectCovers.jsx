@@ -4,7 +4,7 @@ import "./ProjectCovers.css";
  * Hand-built covers for the project cards: SVG + CSS, no image files.
  * Each one carries its project's mood and hints at a real feature:
  *  - Balady Cafe: a warm Egyptian ahwa at night, bilingual title, steaming cup;
- *  - Nova: a running shoe drifting through space, cycling its colourways.
+ *  - Nova: a running shoe drifting through deep water, cycling its colourways.
  * Hovering a card still swaps in the live site.
  */
 
@@ -97,7 +97,7 @@ function BaladyCover() {
 
 /* ---------- Nova ---------- */
 
-// A fixed star field (seeded, so it is identical on every render).
+// A fixed field of glowing plankton (seeded, so it is identical on every render).
 const STARS = (() => {
   let seed = 7;
   const rand = () => {
@@ -113,9 +113,9 @@ const STARS = (() => {
 })();
 
 const COLORWAYS = [
-  { id: "nebula", a: "#ff5fa2", b: "#7b5cff" },
-  { id: "aurora", a: "#3fe8d3", b: "#2a7fd4" },
-  { id: "solar", a: "#ffb347", b: "#ff5f5f" },
+  { id: "lagoon", a: "#3fe8d3", b: "#1f8c82" },
+  { id: "current", a: "#5ec9f0", b: "#2a5fd4" },
+  { id: "coral", a: "#ff8a6a", b: "#ff6b4a" },
 ];
 
 // A side-on running shoe (heel left, toe right), reused per colourway.
@@ -129,13 +129,13 @@ function NovaCover() {
       <svg className="pcover__bg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="nova-sky" cx="70%" cy="40%" r="80%">
-            <stop offset="0" stopColor="#3a1d7a" />
-            <stop offset="0.5" stopColor="#170b3b" />
-            <stop offset="1" stopColor="#07031a" />
+            <stop offset="0" stopColor="#0f3a52" />
+            <stop offset="0.5" stopColor="#0a2e4d" />
+            <stop offset="1" stopColor="#061a30" />
           </radialGradient>
           <radialGradient id="nova-nebula" r="0.5">
-            <stop offset="0" stopColor="#ff5fa2" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#ff5fa2" stopOpacity="0" />
+            <stop offset="0" stopColor="#3fe8d3" stopOpacity="0.28" />
+            <stop offset="1" stopColor="#3fe8d3" stopOpacity="0" />
           </radialGradient>
           {COLORWAYS.map((c) => (
             <linearGradient key={c.id} id={`nova-${c.id}`} x1="0" x2="1" y1="0" y2="0.4">
@@ -152,7 +152,7 @@ function NovaCover() {
           ))}
         </g>
         {/* Orbits. */}
-        <g fill="none" stroke="#c9b8ff" strokeOpacity="0.22">
+        <g fill="none" stroke="#3fe8d3" strokeOpacity="0.22">
           <ellipse cx="440" cy="250" rx="230" ry="62" transform="rotate(-12 440 250)" />
           <ellipse cx="440" cy="250" rx="170" ry="40" transform="rotate(-12 440 250)" strokeDasharray="3 7" />
         </g>
@@ -168,8 +168,8 @@ function NovaCover() {
               <path d={SHOE_UPPER} fill={`url(#nova-${c.id})`} />
             </g>
           ))}
-          <path d={SHOE_SOLE} fill="#f4f1ff" />
-          <path d="M28 118H296" stroke="#b9acef" strokeWidth="2" />
+          <path d={SHOE_SOLE} fill="#e8f5fb" />
+          <path d="M28 118H296" stroke="#9fc7dc" strokeWidth="2" />
           {/* Toe cap, heel tab, panel line and laces. */}
           <path d="M236 88C262 90 284 96 294 101L292 104H232Z" fill="#ffffff" fillOpacity="0.22" />
           <path d="M30 46L22 30L34 27L42 38Z" fill="#ffffff" fillOpacity="0.85" />
