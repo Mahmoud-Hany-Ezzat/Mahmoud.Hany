@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import profile from "../../data/profile";
 import Sonar from "./Sonar";
+import SeaLife from "../Hero/SeaLife";
 import "./SystemView.css";
 
 const reveal = {
@@ -14,6 +15,7 @@ const reveal = {
 export default function SystemView({ marker }) {
   return (
     <section className="system" id="system" aria-labelledby="system-heading">
+      <SeaLife variant="ambient" school={6} />
       <div className="system__inner">
         <div className="system__copy">
           <span className="system__marker">{marker}</span>

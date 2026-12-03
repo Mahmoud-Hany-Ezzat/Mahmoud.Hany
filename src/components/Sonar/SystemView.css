@@ -9,6 +9,8 @@
 }
 
 .system__inner {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
   gap: clamp(2rem, 5vw, 4.5rem);

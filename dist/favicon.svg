@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <title>Mahmoud Hany — ocean field log</title>
-  <rect width="64" height="64" rx="16" fill="#071f38"/>
-  <path d="M12 39V22l9 10 9-10v17m7-17v17m15-17v17M37 30h15" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12 48c6-5 14 5 20 0s14 5 20 0" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <title>Mahmoud Hany</title>
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fe8d3"/>
+      <stop offset="1" stop-color="#2a7fd4"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#071f38" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M12 39V22l9 10 9-10v17m7-17v17m15-17v17M37 30h15" stroke="#e8f5fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 48c6-5 14 5 20 0s14 5 20 0" stroke="#3fe8d3" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

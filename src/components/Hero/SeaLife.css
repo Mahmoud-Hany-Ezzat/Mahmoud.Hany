@@ -129,3 +129,75 @@
   .sea-life__ray-wings { animation: none; }
   .sea-life__route { left: var(--rest-left); transform: none; }
 }
+
+/* ---------- drifters: turtles, jellies, seahorses, rays ---------- */
+.sea-life__drifter {
+  position: absolute;
+  opacity: 0.4;
+  animation: sea-drift var(--drift-duration) ease-in-out var(--drift-delay) infinite alternate;
+}
+
+.sea-life__drifter svg { display: block; width: 100%; overflow: visible; fill: currentColor; }
+.sea-life__drifter--turtle { width: clamp(70px, 8vw, 110px); }
+.sea-life__drifter--jelly { width: clamp(30px, 3.4vw, 46px); opacity: 0.45; animation-name: sea-jelly-rise; }
+.sea-life__drifter--seahorse { width: clamp(28px, 3vw, 40px); animation-name: sea-seahorse-bob; }
+.sea-life__drifter--ray { width: clamp(80px, 9vw, 130px); opacity: 0.3; }
+
+.sea-life__shell { fill: none; stroke: #b4e0e9; stroke-width: 1.2; stroke-linejoin: round; opacity: 0.55; }
+.sea-life__flipper { transform-box: fill-box; animation: sea-flipper 2.6s ease-in-out infinite alternate; }
+.sea-life__flipper--front { transform-origin: 0% 100%; }
+.sea-life__flipper--back { transform-origin: 100% 0%; animation-delay: -1.3s; }
+
+.sea-life__jelly-bell { fill: #9ff7ec; fill-opacity: 0.5; transform-box: fill-box; transform-origin: 50% 100%; animation: sea-jelly-pulse 2.8s ease-in-out infinite; }
+.sea-life__jelly-arms { fill: none; stroke: #9ff7ec; stroke-width: 1.4; stroke-linecap: round; opacity: 0.6; transform-box: fill-box; transform-origin: 50% 0; animation: sea-jelly-sway 2.8s ease-in-out infinite; }
+.sea-life__drifter--jelly svg { filter: drop-shadow(0 0 8px rgba(63, 232, 211, 0.45)); }
+
+.sea-life__fin,
+.sea-life__ridges { fill: none; stroke: #b4e0e9; stroke-width: 1.2; stroke-linecap: round; opacity: 0.6; }
+
+.sea-life__mini-ray .sea-life__ray-wings { transform-origin: 110px 75px; animation: sea-ray-wings 4.5s ease-in-out infinite alternate; }
+
+.sea-life:not(.is-active) :is(.sea-life__drifter, .sea-life__flipper, .sea-life__jelly-bell, .sea-life__jelly-arms) { animation-play-state: paused; }
+
+@keyframes sea-drift {
+  from { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  to { transform: translate3d(8cqw, -18px, 0) rotate(3deg); }
+}
+
+@keyframes sea-jelly-rise {
+  from { transform: translate3d(0, 30px, 0) rotate(-6deg); }
+  to { transform: translate3d(2cqw, -40px, 0) rotate(5deg); }
+}
+
+@keyframes sea-seahorse-bob {
+  from { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  to { transform: translate3d(-12px, -26px, 0) rotate(4deg); }
+}
+
+@keyframes sea-flipper {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes sea-jelly-pulse {
+  0%, 100% { transform: scale(1, 1); }
+  40% { transform: scale(0.86, 1.1); }
+}
+
+@keyframes sea-jelly-sway {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  40% { transform: skewX(6deg) scaleY(0.94); }
+  70% { transform: skewX(-5deg) scaleY(1.04); }
+}
+
+@media (max-width: 760px) {
+  .sea-life__drifter { opacity: 0.3; }
+  .sea-life__drifter.is-second { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-life__drifter,
+  .sea-life__flipper,
+  .sea-life__jelly-bell,
+  .sea-life__jelly-arms { animation: none; }
+}

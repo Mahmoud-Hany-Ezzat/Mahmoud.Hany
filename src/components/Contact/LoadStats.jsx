@@ -63,7 +63,7 @@ export default function LoadStats() {
         </span>
       )}
       <span>
-        3D scene{" "}
+        Ocean backdrop{" "}
         <strong>
           {lite ? "skipped on this device" : stats.ready3d == null ? "streams in after paint" : `${fmt(stats.ready3d)}, after paint`}
         </strong>

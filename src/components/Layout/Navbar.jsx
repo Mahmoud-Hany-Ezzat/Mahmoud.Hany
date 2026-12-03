@@ -17,7 +17,36 @@ export default function Navbar() {
     <>
       <nav className="navbar">
         <a href="#surface" className="navbar__mark" aria-label="Mahmoud Hany — back to top">
-          MH
+          {/* Same monogram as the favicon: MH riding a wave. */}
+          <svg className="navbar__logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navbar-logo-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#3fe8d3" />
+                <stop offset="1" stopColor="#2a7fd4" />
+              </linearGradient>
+              <clipPath id="navbar-logo-clip">
+                <rect width="64" height="64" rx="16" />
+              </clipPath>
+            </defs>
+            <rect x="1" y="1" width="62" height="62" rx="15" fill="#071f38" stroke="url(#navbar-logo-edge)" strokeWidth="2" />
+            <g clipPath="url(#navbar-logo-clip)">
+              <path
+                className="navbar__logo-wave"
+                d="M-28 48c6-5 14 5 20 0s14 5 20 0 14 5 20 0 14 5 20 0 14 5 20 0"
+                stroke="#3fe8d3"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </g>
+            <path
+              className="navbar__logo-letters"
+              d="M12 39V22l9 10 9-10v17m7-17v17m15-17v17M37 30h15"
+              stroke="#e8f5fb"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </a>
 
         <ul className="navbar__links">

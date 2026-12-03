@@ -7,6 +7,7 @@ import Projects from "./components/Projects/Projects";
 import Contact from "./components/Contact/Contact";
 import SystemView from "./components/Sonar/SystemView";
 import DepthGauge from "./components/DepthGauge/DepthGauge";
+import SectionDivider from "./components/Layout/SectionDivider";
 import CursorRipples from "./components/Effects/CursorRipples";
 import useLiteExperience from "./hooks/useLiteExperience";
 import useScrollDepth from "./hooks/useScrollDepth";
@@ -24,11 +25,17 @@ export default function App() {
       <DepthGauge progress={progress} meters={meters} />
       <main>
         <Hero />
+        <SectionDivider index="00" label="System view" />
         <SystemView marker="00 / System view" />
+        <SectionDivider index="01" label="Experience" />
         <Experience marker="01 / Experience" />
+        <SectionDivider index="02" label="Projects" />
         <Projects marker="02 / Projects" />
+        <SectionDivider index="03" label="Skills" />
         <Skills marker="03 / Skills" />
+        <SectionDivider index="04" label="About" />
         <About marker="04 / About" />
+        <SectionDivider index="05" label="Contact" />
         <Contact marker="05 / Contact" />
       </main>
     </>
