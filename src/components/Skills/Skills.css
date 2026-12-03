@@ -5,7 +5,7 @@
   padding: clamp(5rem, 9vw, 7rem) var(--sp-5);
   background:
     radial-gradient(ellipse at 86% 34%, rgba(63, 232, 211, 0.075), transparent 30%),
-    linear-gradient(180deg, #071f38 0%, var(--z-midnight) 100%);
+    linear-gradient(180deg, var(--z-midnight) 0%, #051526 100%);
   isolation: isolate;
 }
 
@@ -134,7 +134,7 @@
 
 .skills__specimen-caption span {
   padding: 0 0.25rem;
-  color: rgba(216, 236, 250, 0.4);
+  color: rgba(216, 236, 250, 0.6);
 }
 
 .skills__log {
@@ -146,7 +146,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 2.15rem;
+  left: 4.5rem;
   width: 1px;
   background: linear-gradient(
     to bottom,
@@ -174,14 +174,14 @@
 .skills__layer-heading {
   position: relative;
   display: grid;
-  grid-template-columns: 2.8rem 1fr auto;
+  grid-template-columns: 4.2rem 1fr auto;
   align-items: center;
   gap: 0.8rem;
   min-height: 2.4rem;
 }
 
 .skills__layer-index {
-  color: rgba(216, 236, 250, 0.48);
+  color: rgba(216, 236, 250, 0.64);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.06em;
@@ -190,7 +190,7 @@
 
 .skills__layer-node {
   position: absolute;
-  left: calc(2.15rem - 5px);
+  left: calc(4.5rem - 5px);
   width: 10px;
   height: 10px;
   border: 2px solid #071f38;
@@ -205,6 +205,16 @@
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 500;
+}
+
+.skills__layer-title small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .skills__layer-count {
@@ -290,11 +300,18 @@
   }
 
   .skills__layer-heading {
-    grid-template-columns: 2.3rem minmax(0, 1fr) auto;
+    grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  }
+
+  .skills__layer-index {
+    padding-left: 0.9rem;
+    font-size: 0.6rem;
+    text-align: left;
+    white-space: nowrap;
   }
 
   .skills__items {
-    margin-left: 3.1rem;
+    margin-left: 4.6rem;
   }
 
   .skills__layer-node {

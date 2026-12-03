@@ -5,7 +5,7 @@
   padding: clamp(5rem, 9vw, 7rem) var(--sp-5);
   background:
     radial-gradient(ellipse at 12% 38%, rgba(94, 201, 240, 0.065), transparent 34%),
-    linear-gradient(180deg, var(--z-midnight) 0%, #051526 100%);
+    linear-gradient(180deg, var(--z-twilight) 0%, #071f38 100%);
   isolation: isolate;
 }
 
@@ -155,7 +155,7 @@
 
 .experience__index {
   padding-top: 0.2rem;
-  color: rgba(216, 236, 250, 0.48);
+  color: rgba(216, 236, 250, 0.64);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.06em;
@@ -228,6 +228,34 @@
   content: "";
 }
 
+.experience__company span {
+  color: var(--foam-dim);
+}
+
+.experience__detail {
+  min-width: 0;
+}
+
+.experience__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.experience__highlights li {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+}
+
 .experience__bullets {
   display: grid;
   gap: 0.85rem;
@@ -297,7 +325,7 @@
     left: calc(0.35rem - 5px);
   }
 
-  .experience__bullets {
+  .experience__detail {
     margin-left: 3.1rem;
   }
 }

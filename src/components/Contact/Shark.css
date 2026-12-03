@@ -13,11 +13,26 @@
   left: 0;
   width: clamp(240px, 32vw, 440px);
   opacity: 0.4;
+  transition: opacity 600ms ease;
   animation: shark-patrol 70s ease-in-out -18s infinite;
 }
 
 .shark__direction {
   animation: shark-turn 70s steps(1, end) -18s infinite;
+}
+
+/* Security demo: a detected attack sends the shark diving away, lit up. */
+.shark {
+  transition: transform 900ms var(--ease-dive), filter 600ms var(--ease-drift);
+}
+
+.shark.is-alert {
+  transform: translateY(14%);
+  filter: drop-shadow(0 0 18px rgba(240, 149, 94, 0.55)) saturate(1.4);
+}
+
+.shark.is-alert .shark__route {
+  opacity: 0.75;
 }
 
 .shark__body { display: block; width: 100%; animation: shark-drift 6s ease-in-out infinite alternate; }

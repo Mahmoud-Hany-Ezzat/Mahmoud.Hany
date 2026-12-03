@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
+import { progressToMeters } from "../data/depthZones";
 
 /**
  * Tracks scroll progress through the whole page (0 -> 1) and converts
  * it into a "meters below surface" figure used by the DepthGauge,
  * the background gradient, and the fog density in the 3D scenes.
  *
- * maxDepth: the meters value at the very bottom of the page (abyss).
+ * Meters follow real ocean zone depths, mapped piecewise (see depthZones.js).
  */
-export default function useScrollDepth(maxDepth = 4000) {
+export default function useScrollDepth() {
   const [progress, setProgress] = useState(0);
   const [meters, setMeters] = useState(0);
 
@@ -20,7 +21,7 @@ export default function useScrollDepth(maxDepth = 4000) {
         document.documentElement.scrollHeight - window.innerHeight;
       const p = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
       setProgress(p);
-      setMeters(Math.round(p * maxDepth));
+      setMeters(progressToMeters(p));
       ticking = false;
     };
 
@@ -38,7 +39,7 @@ export default function useScrollDepth(maxDepth = 4000) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [maxDepth]);
+  }, []);
 
   return { progress, meters };
 }

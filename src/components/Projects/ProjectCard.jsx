@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import Hood from "../Hood/Hood";
 import "./ProjectCard.css";
 
 export default function ProjectCard({ project, index }) {
@@ -71,6 +72,9 @@ export default function ProjectCard({ project, index }) {
     >
       <div className="project-card__showcase">
         <div className="project-card__frame">
+          {index === 0 && (
+            <Hood note="A preconnect hint is injected when the card scrolls into view; the sandboxed iframe mounts only after 80 ms of hover intent, then stays mounted so it never reloads." />
+          )}
           {imageFailed || !project.image ? (
             // Graceful fallback so a missing/broken thumbnail never shows
             // the browser's native broken-image icon — just the project's
@@ -143,14 +147,37 @@ export default function ProjectCard({ project, index }) {
       <div className="project-card__meta">
         <span className="project-card__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <span className="project-card__node" aria-hidden="true" />
-        <span className="project-card__label">Selected work / {String(index + 1).padStart(2, "0")}</span>
+        <span className="project-card__label">Dive report / {String(index + 1).padStart(2, "0")}</span>
         <h3 className="project-card__title" id={`project-${project.id}`}>{project.title}</h3>
         <p className="project-card__tagline">{project.tagline}</p>
-        <ul className="project-card__stack">
+        <ul className="project-card__stack" aria-label="Stack">
           {project.stack.map((tech) => (
             <li key={tech}>{tech}</li>
           ))}
         </ul>
+
+        {project.report && (
+          <dl className="project-card__report">
+            <div>
+              <dt>The brief</dt>
+              <dd>{project.report.brief}</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>
+                <ul>
+                  {project.report.built.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Engineering notes</dt>
+              <dd>{project.report.notes}</dd>
+            </div>
+          </dl>
+        )}
       </div>
     </motion.article>
   );

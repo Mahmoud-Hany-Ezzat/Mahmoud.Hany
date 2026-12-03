@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Bubbles from "../Particles/Bubbles";
 import SeaLife from "../Hero/SeaLife";
 import skillCategories from "../../data/skillCategories";
+import Hood from "../Hood/Hood";
 import "./Skills.css";
 
 const skillCount = skillCategories.reduce(
@@ -9,7 +10,7 @@ const skillCount = skillCategories.reduce(
   0
 );
 
-export default function Skills({ depthLabel }) {
+export default function Skills({ marker }) {
   return (
     <section className="skills" id="skills" aria-labelledby="skills-heading">
       <Bubbles count={14} />
@@ -22,31 +23,33 @@ export default function Skills({ depthLabel }) {
               className="skills__marker"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
             >
-              {depthLabel} / Technical log
+              {marker}
             </motion.span>
             <motion.h2
               className="skills__heading"
               id="skills-heading"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              My toolkit,
+              The full stack,
               <br />
-              <span>layer by layer.</span>
+              <span>surface to seabed.</span>
             </motion.h2>
             <motion.p
               className="skills__body"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, delay: 0.1 }}
             >
-              A field log of the languages, technologies, fundamentals, and
-              tools I use to bring ideas to the surface.
+              Every layer sits at the ocean depth it maps to: the interface
+              people touch at the surface, then the API, the data, the security
+              that guards it all, and the fundamentals underneath. I work at
+              every one of them.
             </motion.p>
           </div>
 
@@ -54,21 +57,22 @@ export default function Skills({ depthLabel }) {
             className="skills__specimen"
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             aria-label={`${skillCategories.length} skill groups, ${skillCount} skills`}
           >
-            <span className="skills__specimen-label">Dive inventory</span>
+            <span className="skills__specimen-label">Inventory</span>
             <strong>{String(skillCategories.length).padStart(2, "0")}</strong>
             <span className="skills__specimen-divider" />
             <strong>{String(skillCount).padStart(2, "0")}</strong>
             <span className="skills__specimen-caption">
-              groups <span aria-hidden="true">/</span> skills
+              layers <span aria-hidden="true">/</span> skills
             </span>
           </motion.div>
         </div>
 
-        <div className="skills__log" aria-label="Technical skills by category">
+        <div className="skills__log" aria-label="Technical skills by stack layer">
+          <Hood align="right" note="Layer depths are the same zone boundaries in src/data/depthZones.js that drive the depth gauge, so the metaphor and the UI can't drift apart." />
           {skillCategories.map((category, index) => (
             <motion.article
               key={category.label}
@@ -84,11 +88,12 @@ export default function Skills({ depthLabel }) {
               }}
             >
               <div className="skills__layer-heading">
-                <span className="skills__layer-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <span className="skills__layer-index">{category.depth}</span>
                 <span className="skills__layer-node" aria-hidden="true" />
-                <h3 className="skills__layer-title">{category.label}</h3>
+                <h3 className="skills__layer-title">
+                  {category.label}
+                  <small>{category.zone}</small>
+                </h3>
                 <span className="skills__layer-count">
                   {String(category.items.length).padStart(2, "0")}
                 </span>

@@ -202,7 +202,7 @@
   top: 0.2rem;
   left: 0;
   width: 2.8rem;
-  color: rgba(216, 236, 250, 0.48);
+  color: rgba(216, 236, 250, 0.64);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   text-align: center;
@@ -253,13 +253,74 @@
   list-style: none;
 }
 
+/* Stack drawn as a sonar trace: pings joined by a dashed line. */
+.project-card__stack {
+  position: relative;
+  gap: 0.5rem 1.4rem;
+}
+
 .project-card__stack li {
-  padding: 0.4rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-  background: color-mix(in srgb, var(--accent) 5%, rgba(1, 7, 16, 0.25));
-  color: rgba(232, 245, 251, 0.78);
-  font-size: var(--fs-2xs);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(232, 245, 251, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   line-height: 1.3;
+}
+
+.project-card__stack li::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  content: "";
+}
+
+.project-card__stack li + li::after {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.25rem);
+  width: 0.9rem;
+  border-top: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  content: "";
+}
+
+.project-card__report {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px dashed rgba(216, 236, 250, 0.18);
+}
+
+.project-card__report dt {
+  margin-bottom: 0.3rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-card__report dd {
+  margin: 0;
+  color: rgba(216, 236, 250, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.project-card__report ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.project-card__report li::marker {
+  color: var(--accent);
 }
 
 @media (max-width: 760px) {

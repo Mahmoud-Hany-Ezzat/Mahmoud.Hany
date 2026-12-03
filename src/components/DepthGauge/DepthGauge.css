@@ -48,6 +48,19 @@
   transition: top var(--dur-fast) var(--ease-drift);
 }
 
+.depth-gauge__tick {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 1px;
+  background: rgba(216, 236, 250, 0.4);
+  transform: translateX(-50%);
+}
+
+.depth-gauge__tick.is-passed {
+  background: var(--bioluminescence);
+}
+
 .depth-gauge__readout {
   display: flex;
   flex-direction: column;
@@ -68,6 +81,17 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin-top: 2px;
+}
+
+.depth-gauge__layer {
+  margin-top: 4px;
+  padding: 1px 6px;
+  border: 1px solid rgba(63, 232, 211, 0.4);
+  border-radius: 999px;
+  color: var(--bioluminescence);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 900px) {

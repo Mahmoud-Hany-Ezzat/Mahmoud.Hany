@@ -1,34 +1,47 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Bubbles from "../Particles/Bubbles";
 import SeaLife from "../Hero/SeaLife";
 import Shark from "./Shark";
+import SecurityDemo from "./SecurityDemo";
+import LoadStats from "./LoadStats";
+import profile from "../../data/profile";
 import "../../styles/fieldLog.css";
 import "./Contact.css";
 
 const CHANNELS = [
   {
     label: "Email",
-    value: "mahmoud.hany.mahmoud@outlook.com",
-    href: "mailto:mahmoud.hany.mahmoud@outlook.com",
-    caption: "Start a conversation",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    caption: "Best way to reach me",
+  },
+  {
+    label: "LinkedIn",
+    value: profile.linkedinHandle,
+    href: profile.linkedin,
+    caption: "Let's connect",
+    external: true,
   },
   {
     label: "GitHub",
-    value: "Mahmoud-Hanyy",
-    href: "https://github.com/Mahmoud-Hanyy",
+    value: profile.githubHandle,
+    href: profile.github,
     caption: "Explore the code",
     external: true,
   },
   {
-    label: "LinkedIn",
-    value: "Mahmoud Hany",
-    href: "https://linkedin.com/in/mahmoud-hanyy",
-    caption: "Let's connect",
-    external: true,
+    label: "Résumé",
+    value: "Download CV (PDF)",
+    href: profile.resume,
+    caption: "One page, up to date",
+    download: true,
   },
 ];
 
-export default function Contact({ depthLabel }) {
+export default function Contact({ marker }) {
+  const [threat, setThreat] = useState(false);
+
   return (
     <section
       className="contact field-section"
@@ -37,7 +50,7 @@ export default function Contact({ depthLabel }) {
     >
       <Bubbles count={9} />
       <SeaLife variant="ambient" school={5} />
-      <Shark />
+      <Shark alert={threat} />
       <div className="field-section__inner">
         <div className="field-section__header">
           <div className="field-section__intro">
@@ -45,16 +58,16 @@ export default function Contact({ depthLabel }) {
               className="field-section__marker"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
             >
-              {depthLabel} / Open channel
+              {marker}
             </motion.span>
             <motion.h2
               className="field-section__heading"
               id="contact-heading"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               Nothing left but us.
@@ -65,18 +78,18 @@ export default function Contact({ depthLabel }) {
               className="field-section__body"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, delay: 0.1 }}
             >
-              Have an idea to explore, a system to build, or a team I could be
-              part of? I'd love to hear what you're working on.
+              Hiring for a full-stack or backend role, or have a system that
+              needs building? I'd love to hear what you're working on.
             </motion.p>
           </div>
           <motion.div
             className="field-section__note"
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
             <span>Based in</span>
@@ -94,8 +107,9 @@ export default function Contact({ depthLabel }) {
               href={channel.href}
               target={channel.external ? "_blank" : undefined}
               rel={channel.external ? "noreferrer" : undefined}
+              download={channel.download || undefined}
               className="contact__channel"
-              style={{ "--accent": index === 1 ? "#5EC9F0" : "#3FE8D3" }}
+              style={{ "--accent": index % 2 === 1 ? "#5EC9F0" : "#3FE8D3" }}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -115,14 +129,17 @@ export default function Contact({ depthLabel }) {
                 </span>
               </span>
               <span className="contact__arrow" aria-hidden="true">
-                ↗
+                {channel.download ? "↓" : "↗"}
               </span>
             </motion.a>
           ))}
         </div>
 
+        <SecurityDemo onThreatChange={setThreat} />
+
         <footer className="contact__footer">
-          <span>Built in React. Made with depth.</span>
+          <LoadStats />
+          <span>© {new Date().getFullYear()} {profile.name}. Built with React and Three.js.</span>
           <a href="#surface">
             Back to the surface <span aria-hidden="true">↑</span>
           </a>

@@ -5,7 +5,7 @@
   padding: clamp(5rem, 9vw, 7rem) var(--sp-5);
   background:
     radial-gradient(ellipse at 12% 72%, rgba(94, 201, 240, 0.075), transparent 34%),
-    linear-gradient(180deg, var(--z-twilight) 0%, #071f38 100%);
+    linear-gradient(180deg, #051526 0%, #030f1f 100%);
   isolation: isolate;
 }
 
@@ -77,7 +77,7 @@
 }
 
 .about__heading span {
-  color: rgba(216, 236, 250, 0.7);
+  color: rgba(216, 236, 250, 0.82);
   font-style: italic;
   font-weight: 400;
 }
@@ -85,33 +85,47 @@
 .about__body {
   max-width: 72ch;
   margin: var(--sp-3) 0 0;
-  color: var(--foam-dim);
+  color: rgba(216, 236, 250, 0.8);
   font-size: var(--fs-sm);
   line-height: 1.75;
 }
 
 .about__note {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.65rem;
-  flex: 0 0 170px;
-  margin-bottom: 0.25rem;
-  color: rgba(216, 236, 250, 0.48);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: 0.7rem;
+  flex: 0 0 300px;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid rgba(63, 232, 211, 0.22);
+  border-radius: 4px;
+  background: rgba(1, 7, 16, 0.25);
 }
 
 .about__note-index {
-  grid-column: 1 / -1;
   color: var(--bioluminescence);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .about__note-rule {
   height: 1px;
   background: linear-gradient(90deg, rgba(63, 232, 211, 0.55), transparent);
+}
+
+.about__note-title {
+  color: var(--about-ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.about__note-caption {
+  color: rgba(216, 236, 250, 0.72);
+  font-size: 0.82rem;
+  line-height: 1.6;
 }
 
 .about__principles {
@@ -134,7 +148,7 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.25rem;
-  color: rgba(216, 236, 250, 0.5);
+  color: rgba(216, 236, 250, 0.62);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.06em;
@@ -194,7 +208,7 @@
   }
 
   .about__note {
-    max-width: 180px;
+    max-width: 420px;
     margin-top: var(--sp-3);
   }
 

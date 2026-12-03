@@ -1,7 +1,7 @@
 .projects {
   background:
     radial-gradient(ellipse at 86% 30%, rgba(94, 201, 240, 0.065), transparent 34%),
-    linear-gradient(180deg, #051526 0%, #030f1f 100%);
+    linear-gradient(180deg, #071f38 0%, var(--z-midnight) 100%);
 }
 
 .projects__log {

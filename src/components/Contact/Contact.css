@@ -58,7 +58,7 @@
 }
 
 .contact__index {
-  color: rgba(216, 236, 250, 0.48);
+  color: rgba(216, 236, 250, 0.64);
   font-size: 0.65rem;
   text-align: center;
 }
@@ -117,6 +117,34 @@
   font-family: var(--font-mono);
   font-size: 0.65rem;
   line-height: 1.7;
+}
+
+.load-stats {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.2rem;
+}
+
+.load-stats__label {
+  color: var(--bioluminescence);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.load-stats strong {
+  color: #e8f5fb;
+  font-weight: 500;
+}
+
+.contact__footer > span {
+  flex-basis: 100%;
+  order: 3;
+}
+
+.contact__footer {
+  flex-wrap: wrap;
 }
 
 .contact__footer a {

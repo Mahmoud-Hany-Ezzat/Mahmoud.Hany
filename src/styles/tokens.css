@@ -16,7 +16,7 @@
   --bioluminescence: #3FE8D3;  /* signature glow — jellyfish / plankton cyan */
   --bioluminescence-dim: #1F8C82;
   --foam: #D8ECFA;            /* near-white text on dark backgrounds */
-  --foam-dim: rgba(216, 236, 250, 0.62);
+  --foam-dim: rgba(216, 236, 250, 0.76);
   --coral: #FF6B4A;           /* rare warm accent — used sparingly, like a lure */
 
   /* ---- Type ---- */

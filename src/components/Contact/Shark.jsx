@@ -2,12 +2,12 @@ import { useId } from "react";
 import useInView from "../../hooks/useInView";
 import "./Shark.css";
 
-export default function Shark() {
+export default function Shark({ alert = false }) {
   const [ref, inView] = useInView("100px");
   const gradientId = useId();
 
   return (
-    <div ref={ref} className={`shark${inView ? " is-active" : ""}`} aria-hidden="true">
+    <div ref={ref} className={`shark${inView ? " is-active" : ""}${alert ? " is-alert" : ""}`} aria-hidden="true">
       <div className="shark__route">
         <div className="shark__direction">
           <svg className="shark__body" viewBox="0 0 460 200" fill="none">

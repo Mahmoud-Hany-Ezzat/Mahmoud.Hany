@@ -9,6 +9,8 @@ export default function useWebGLFallback() {
   useEffect(() => () => cleanupRef.current?.(), []);
 
   const onCreated = useCallback(({ gl }) => {
+    // First WebGL scene on screen: recorded for the load stats in the footer.
+    if (!performance.getEntriesByName?.("3d-ready").length) performance.mark?.("3d-ready");
     cleanupRef.current?.();
     const canvas = gl.domElement;
     const onContextLost = () => setUnavailable(true);

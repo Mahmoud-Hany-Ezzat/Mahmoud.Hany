@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import Bubbles from "../Particles/Bubbles";
 import SeaLife from "../Hero/SeaLife";
+import profile from "../../data/profile";
 import "./About.css";
 
 const PRINCIPLES = [
@@ -24,7 +25,7 @@ const PRINCIPLES = [
   },
 ];
 
-export default function About({ depthLabel }) {
+export default function About({ marker }) {
   return (
     <section className="about" id="about" aria-labelledby="about-heading">
       <Bubbles count={12} />
@@ -37,10 +38,10 @@ export default function About({ depthLabel }) {
               className="about__marker"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6 }}
             >
-              {depthLabel} / Field notes
+              {marker}
             </motion.span>
 
             <motion.h2
@@ -48,10 +49,10 @@ export default function About({ depthLabel }) {
               id="about-heading"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              I don't just ship apps.
+              I don't just ship features.
               <br />
               <span>I build the systems people don't notice — because they just work.</span>
             </motion.h2>
@@ -60,15 +61,13 @@ export default function About({ depthLabel }) {
               className="about__body"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, delay: 0.1 }}
             >
-              I love creating systems and apps that ease people's lives — the
-              kind of software that disappears into someone's day instead of
-              adding to it. And when I'm building something user-facing, I try
-              not to think of it as "an app." I think of it as an experience:
-              how it feels to open it, how confident someone feels using it,
-              whether it still makes sense six months from now.
+              {profile.summary} Before that, I taught programming to 200+
+              students, which is still how I approach code: if I can't explain
+              it simply, it isn't finished. I care about how software feels to
+              use and whether it still makes sense six months from now.
             </motion.p>
           </div>
 
@@ -76,13 +75,18 @@ export default function About({ depthLabel }) {
             className="about__note"
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            aria-hidden="true"
+            aria-label="Education"
           >
-            <span className="about__note-index">MH / 01</span>
-            <span className="about__note-rule" />
-            <span className="about__note-caption">How I approach the work</span>
+            <span className="about__note-index">Education</span>
+            <span className="about__note-rule" aria-hidden="true" />
+            <strong className="about__note-title">{profile.education.degree}</strong>
+            <span className="about__note-caption">
+              {profile.education.school}
+              <br />
+              {profile.education.program} · {profile.education.dates}
+            </span>
           </motion.div>
         </div>
 

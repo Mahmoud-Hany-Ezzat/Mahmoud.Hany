@@ -29,6 +29,7 @@
 
 .navbar__links {
   display: flex;
+  align-items: center;
   gap: var(--sp-4);
   list-style: none;
   margin: 0;
@@ -47,6 +48,47 @@
 
 .navbar__links a:hover {
   color: var(--bioluminescence);
+}
+
+.navbar__hood {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px dashed rgba(240, 214, 94, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: #f0d65e;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-drift), color var(--dur-fast) var(--ease-drift);
+}
+
+.navbar__hood:hover,
+.navbar__hood[aria-pressed="true"] {
+  border-style: solid;
+  background: #f0d65e;
+  color: #010710;
+}
+
+.navbar__hood--mobile {
+  font-size: 1rem;
+  padding: 0.6rem 1.1rem;
+}
+
+.navbar__links a.navbar__cv {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(63, 232, 211, 0.55);
+  border-radius: 999px;
+  color: var(--bioluminescence);
+  transition: background var(--dur-fast) var(--ease-drift), color var(--dur-fast) var(--ease-drift);
+}
+
+.navbar__links a.navbar__cv:hover {
+  background: var(--bioluminescence);
+  color: #04202a;
 }
 
 .navbar__toggle {
