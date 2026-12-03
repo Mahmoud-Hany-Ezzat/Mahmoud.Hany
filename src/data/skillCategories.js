@@ -1,4 +1,4 @@
-// The résumé's "Technical Skills", regrouped by stack layer. Each layer sits at
+// The resume's "Technical Skills", regrouped by stack layer. Each layer sits at
 // the ocean depth zone it maps to (see depthZones.js): the deeper the layer,
 // the further from what the user sees.
 const skillCategories = [

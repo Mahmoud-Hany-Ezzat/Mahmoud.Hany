@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import Bubbles from "../Particles/Bubbles";
 import SeaLife from "../Hero/SeaLife";
 import experience from "../../data/experience";
-import Hood from "../Hood/Hood";
 import "./Experience.css";
 
 const ACCENTS = ["#3FE8D3", "#5EC9F0", "#F0D65E", "#A8B4F0"];
@@ -10,7 +9,7 @@ const ACCENTS = ["#3FE8D3", "#5EC9F0", "#F0D65E", "#A8B4F0"];
 export default function Experience({ marker }) {
   return (
     <section className="experience" id="experience" aria-labelledby="experience-heading">
-      <Bubbles count={12} />
+      <Bubbles count={24} />
       <SeaLife variant="ambient" school={3} />
 
       <div className="experience__inner">
@@ -73,9 +72,6 @@ export default function Experience({ marker }) {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
-              {index === 0 && (
-                <Hood align="right" note="Data-driven: every role and bullet lives in src/data/experience.js, kept in sync with the résumé PDF. A semantic <ol>, most recent first." />
-              )}
               <div className="experience__identity">
                 <span className="experience__index" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}

@@ -91,3 +91,49 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- browser scrollbar ----------
+   A glowing bioluminescent capsule gliding in a dark-water channel.
+   Chrome, Edge, Brave and Safari use the ::-webkit-scrollbar rules;
+   Firefox, which has no such selector, gets the plain colour fallback.
+   (Chrome ignores the ::-webkit rules if scrollbar-color is set, hence
+   the @supports guard.) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background:
+    linear-gradient(90deg, rgba(63, 232, 211, 0.06), transparent 30%, transparent 70%, rgba(63, 232, 211, 0.06)),
+    linear-gradient(180deg, #0a2e4d 0%, #061a30 50%, #010710 100%);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, #9ff7ec 0%, var(--bioluminescence) 45%, #1f8c82 100%) padding-box;
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background:
+    linear-gradient(180deg, #c8fbf4 0%, #6ff0de 45%, var(--bioluminescence) 100%) padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #c8fbf4 padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: #010710;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--bioluminescence) #061a30;
+    scrollbar-width: thin;
+  }
+}

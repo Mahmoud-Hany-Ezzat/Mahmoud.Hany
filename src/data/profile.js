@@ -1,5 +1,5 @@
 // Single source for identity details reused across sections.
-// Mirrors the header and summary of the résumé.
+// Mirrors the header and summary of the resume.
 const profile = {
   name: "Mahmoud Hany",
   title: "Software Engineer",
@@ -8,8 +8,8 @@ const profile = {
   summary:
     "Software engineer with 2 years of experience building production web applications with Node.js, React, and PostgreSQL. I work on RESTful API design, real-time systems, and application security, and I've delivered 7+ production modules from development through deployment.",
   email: "mahmoud.hany.mahmoud@outlook.com",
-  github: "https://github.com/Mahmoud-Hanyy",
-  githubHandle: "Mahmoud-Hanyy",
+  github: "https://github.com/Mahmoud-Hany-Ezzat",
+  githubHandle: "Mahmoud-Hany-Ezzat",
   linkedin: "https://www.linkedin.com/in/mahmoud-hany-ezzat",
   linkedinHandle: "mahmoud-hany-ezzat",
   resume: "/Mahmoud-Hany-Resume.pdf",

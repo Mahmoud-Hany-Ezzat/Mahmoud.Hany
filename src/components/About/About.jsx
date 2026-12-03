@@ -28,7 +28,7 @@ const PRINCIPLES = [
 export default function About({ marker }) {
   return (
     <section className="about" id="about" aria-labelledby="about-heading">
-      <Bubbles count={12} />
+      <Bubbles count={24} />
       <SeaLife variant="ambient" school={1} />
 
       <div className="about__inner">

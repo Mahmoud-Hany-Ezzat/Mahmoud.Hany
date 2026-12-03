@@ -1,21 +1,31 @@
 import { motion } from "framer-motion";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import useLiteExperience from "../../hooks/useLiteExperience";
 import useAfterFirstPaint from "../../hooks/useAfterFirstPaint";
 
 import Bubbles from "../Particles/Bubbles";
 import AmbientSound from "../Audio/AmbientSound";
 import profile from "../../data/profile";
-import Hood from "../Hood/Hood";
 import "./Hero.css";
 
 const OceanScene = lazy(() => import("./OceanScene"));
 
 const ease = [0.22, 1, 0.36, 1];
 
-/** Phones and reduced-motion visitors get this instead of WebGL. */
+/**
+ * The hero jellyfish: hand-drawn SVG, animated with CSS. It leans toward the
+ * cursor (via --lx / --ly on the stage), glows on hover, and swims on click.
+ */
 function JellyfishSVG() {
+  const [swims, setSwims] = useState(0);
   return (
+    <button
+      type="button"
+      className="hero__jelly-btn"
+      aria-label="Make the jellyfish swim"
+      onClick={() => setSwims((n) => n + 1)}
+    >
+      <span key={swims} className={`hero__jelly-swim${swims ? " is-swimming" : ""}`}>
     <svg className="hero__jelly" viewBox="0 0 120 240" fill="none" aria-hidden="true">
       <path className="hero__jelly-bell" d="M18 66C18 5 102 5 102 66Q90 83 78 69Q66 84 54 70Q42 83 30 69Q22 75 18 66Z" />
       <path d="M18 66Q60 44 102 66M36 60Q35 25 60 20Q85 25 84 60M60 20V57" />
@@ -26,12 +36,36 @@ function JellyfishSVG() {
         <path d="M83 73C107 110 56 122 87 159S78 188 91 205" />
       </g>
     </svg>
+      </span>
+    </button>
   );
 }
 
 export default function Hero() {
   const lite = useLiteExperience();
   const load3D = useAfterFirstPaint(!lite);
+  const stageRef = useRef(null);
+
+  // Lean the jellyfish toward the cursor (one style write per frame at most).
+  useEffect(() => {
+    if (lite) return undefined;
+    let frame = 0;
+    const onMove = (e) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const stage = stageRef.current;
+        if (!stage) return;
+        stage.style.setProperty("--lx", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+        stage.style.setProperty("--ly", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, [lite]);
   const enter = (delay) =>
     lite
       ? {}
@@ -51,19 +85,11 @@ export default function Hero() {
         )}
       </div>
 
-      <div className="hero__stage">
-        <Hood
-          align="right"
-          note={
-            lite
-              ? "On this device the jellyfish is a CSS-animated SVG: no WebGL, so it stays light on battery and data."
-              : "Procedural jellyfish: ~2,700 points, no model or texture. The bell pulse, tentacle waves and orange data pings all run in a vertex shader; the CPU advances one uniform per frame. three.js loads only after first paint."
-          }
-        />
-        {lite && <JellyfishSVG />}
+      <div className="hero__stage" ref={stageRef}>
+        <JellyfishSVG />
       </div>
 
-      {!lite && <Bubbles count={8} />}
+      {!lite && <Bubbles count={16} />}
 
       <div className="hero__content">
         <div className="hero__copy">
@@ -77,8 +103,8 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p className="hero__tagline" {...enter(0.12)}>
-            I build real-time, secure web systems, from the database to the
-            interface.
+            I dive deep into products, from the interface you touch to the
+            data beneath.
           </motion.p>
 
           <motion.div className="hero__actions" {...enter(0.2)}>
@@ -97,7 +123,7 @@ export default function Hero() {
 
         <div className="hero__bar">
           <span className="hero__caption" aria-hidden="true">
-            fig. 01 · {lite ? "jellyfish, SVG" : "procedural jellyfish, rendered live on your GPU"}
+            fig. 01 · jellyfish, pure SVG + CSS · click it
           </span>
           <a className="hero__scroll" href="#system">
             Scroll to dive <span aria-hidden="true">↓</span>

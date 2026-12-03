@@ -31,7 +31,7 @@ const CHANNELS = [
     external: true,
   },
   {
-    label: "Résumé",
+    label: "Resume",
     value: "Download CV (PDF)",
     href: profile.resume,
     caption: "One page, up to date",
@@ -48,7 +48,7 @@ export default function Contact({ marker }) {
       id="contact"
       aria-labelledby="contact-heading"
     >
-      <Bubbles count={9} />
+      <Bubbles count={18} />
       <SeaLife variant="ambient" school={5} />
       <Shark alert={threat} />
       <div className="field-section__inner">

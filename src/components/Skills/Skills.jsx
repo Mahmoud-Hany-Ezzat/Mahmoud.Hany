@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import Bubbles from "../Particles/Bubbles";
 import SeaLife from "../Hero/SeaLife";
 import skillCategories from "../../data/skillCategories";
-import Hood from "../Hood/Hood";
 import "./Skills.css";
 
 const skillCount = skillCategories.reduce(
@@ -13,7 +12,7 @@ const skillCount = skillCategories.reduce(
 export default function Skills({ marker }) {
   return (
     <section className="skills" id="skills" aria-labelledby="skills-heading">
-      <Bubbles count={14} />
+      <Bubbles count={28} />
       <SeaLife variant="ambient" school={2} />
 
       <div className="skills__inner">
@@ -72,7 +71,6 @@ export default function Skills({ marker }) {
         </div>
 
         <div className="skills__log" aria-label="Technical skills by stack layer">
-          <Hood align="right" note="Layer depths are the same zone boundaries in src/data/depthZones.js that drive the depth gauge, so the metaphor and the UI can't drift apart." />
           {skillCategories.map((category, index) => (
             <motion.article
               key={category.label}

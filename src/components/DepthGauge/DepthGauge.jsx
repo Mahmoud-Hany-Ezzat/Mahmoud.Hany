@@ -1,4 +1,3 @@
-import Hood from "../Hood/Hood";
 import "./DepthGauge.css";
 import { DEPTH_ZONES, getDepthZone, zoneStartProgress } from "../../data/depthZones";
 
@@ -7,7 +6,6 @@ export default function DepthGauge({ meters, progress }) {
 
   return (
     <aside className="depth-gauge" aria-hidden="true">
-      <Hood align="beside" note="useScrollDepth: one passive scroll listener throttled to requestAnimationFrame. Progress maps piecewise onto real ocean zone depths, and each zone names a stack layer." />
       <div className="depth-gauge__track">
         <div className="depth-gauge__fill" style={{ height: `${progress * 100}%` }} />
         {DEPTH_ZONES.slice(1).map((z, i) => (

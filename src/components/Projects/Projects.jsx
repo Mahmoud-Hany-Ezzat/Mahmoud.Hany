@@ -9,7 +9,7 @@ import "./Projects.css";
 export default function Projects({ marker }) {
   return (
     <section className="projects field-section" id="projects" aria-labelledby="projects-heading">
-      <Bubbles count={10} />
+      <Bubbles count={20} />
       <SeaLife variant="ambient" school={4} />
       <div className="field-section__inner">
         <div className="field-section__header">

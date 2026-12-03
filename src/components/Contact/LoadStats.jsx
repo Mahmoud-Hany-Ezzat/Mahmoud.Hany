@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import useLiteExperience from "../../hooks/useLiteExperience";
-import Hood from "../Hood/Hood";
 
 // A tab opened in the background doesn't paint until it's shown, which would
 // make "first paint" look absurdly slow. If the page was ever hidden before
@@ -54,7 +53,6 @@ export default function LoadStats() {
 
   return (
     <div className="load-stats" aria-label="Page load measured in your browser">
-      <Hood align="above" note="Live Performance API data from your visit: paint + largest-contentful-paint entries and a performance.mark() set when the first WebGL context is created." />
       <span className="load-stats__label">This visit</span>
       <span>
         First paint <strong>{fmt(stats.fcp)}</strong>

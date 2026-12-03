@@ -5,7 +5,6 @@ import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
 import Projects from "./components/Projects/Projects";
 import Contact from "./components/Contact/Contact";
-import HoodBanner from "./components/Hood/HoodBanner";
 import SystemView from "./components/Sonar/SystemView";
 import DepthGauge from "./components/DepthGauge/DepthGauge";
 import CursorRipples from "./components/Effects/CursorRipples";
@@ -32,7 +31,6 @@ export default function App() {
         <About marker="04 / About" />
         <Contact marker="05 / Contact" />
       </main>
-      <HoodBanner />
     </>
   );
 }

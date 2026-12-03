@@ -46,7 +46,7 @@
   to { opacity: 1; }
 }
 
-/* Right-hand stage: holds the SVG fallback and the engineer-mode note. */
+/* Right-hand stage: holds the SVG fallback. */
 .hero__stage {
   position: absolute;
   z-index: 1;
@@ -67,6 +67,12 @@
   height: 100%;
   margin: 0 auto;
   padding: 5rem 0 1.25rem;
+  pointer-events: none; /* let taps through to the jellyfish */
+}
+
+.hero__copy,
+.hero__bar {
+  pointer-events: auto;
 }
 
 .hero__copy {
@@ -244,18 +250,78 @@
   50% { transform: translateY(4px); }
 }
 
-/* ---------- SVG jellyfish (lite) ---------- */
-.hero__jelly {
+/* ---------- SVG jellyfish ---------- */
+.hero__jelly-btn {
   position: absolute;
   top: 50%;
   left: 50%;
   height: 100%;
   max-height: 520px;
+  aspect-ratio: 120 / 240;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  translate: -50% -50%;
+  /* Lean toward the cursor; --lx / --ly run from -1 to 1. */
+  transform:
+    translate(calc(var(--lx, 0) * 22px), calc(var(--ly, 0) * 14px))
+    rotate(calc(var(--lx, 0) * -5deg));
+  transition: transform 1.4s var(--ease-drift);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero__jelly-btn:hover .hero__jelly {
+  filter: drop-shadow(0 0 22px rgba(63, 232, 211, 0.95)) brightness(1.25);
+}
+
+.hero__jelly-btn:hover .hero__jelly-bell {
+  fill: rgba(127, 245, 230, 0.24);
+}
+
+.hero__jelly-btn:focus-visible {
+  border-radius: 24px;
+  outline: 2px solid var(--bioluminescence);
+  outline-offset: -2px;
+}
+
+.hero__jelly-swim {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A tap: the bell snaps shut, it jets upward and flares, then sinks back. */
+.hero__jelly-swim.is-swimming {
+  animation: hero-jelly-swim 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__jelly-swim.is-swimming .hero__jelly-bell {
+  animation: hero-jelly-jet 0.5s ease-out 2, hero-jelly-beat 2.4s ease-in-out 1s infinite;
+}
+
+@keyframes hero-jelly-swim {
+  0% { transform: translateY(0); filter: brightness(1); }
+  25% { transform: translateY(-14%); filter: brightness(1.8); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
+
+@keyframes hero-jelly-jet {
+  0%, 100% { transform: scale(1, 1); }
+  40% { transform: scale(0.78, 1.12); }
+}
+
+.hero__jelly {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   color: #7ff5e6;
   stroke: currentColor;
   stroke-width: 0.9;
   filter: drop-shadow(0 0 14px rgba(63, 232, 211, 0.55));
-  transform: translate(-50%, -50%);
+  transition: filter var(--dur-fast) var(--ease-drift);
   animation: hero-jelly-drift 7s ease-in-out infinite alternate;
 }
 
@@ -273,8 +339,8 @@
 }
 
 @keyframes hero-jelly-drift {
-  from { transform: translate(-50%, -48%) rotate(-3deg); }
-  to { transform: translate(-50%, -53%) rotate(3deg); }
+  from { transform: translateY(1.5%) rotate(-3deg); }
+  to { transform: translateY(-2.5%) rotate(3deg); }
 }
 
 @keyframes hero-jelly-beat {
@@ -378,6 +444,9 @@
   .hero__jelly-bell,
   .hero__jelly-tendrils,
   .hero__scroll span,
+  .hero__jelly-btn,
+  .hero__jelly-swim.is-swimming,
+  .hero__jelly-swim.is-swimming .hero__jelly-bell,
   .ocean-scene__canvas {
     animation: none;
   }

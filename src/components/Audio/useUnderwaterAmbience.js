@@ -14,17 +14,33 @@ import { useEffect, useRef } from "react";
  * Everything is built once and torn down on unmount / when stopped, so it's
  * safe to mount this behind a toggle.
  */
+// Every live audio context on the page. Only one ambience should ever play,
+// and a hot-reloaded module must not leave an orphan running.
+const liveContexts = new Set();
+
+const closeAll = () => {
+  for (const ctx of liveContexts) {
+    if (ctx.state !== "closed") ctx.close().catch(() => {});
+  }
+  liveContexts.clear();
+};
+
+if (import.meta.hot) import.meta.hot.dispose(closeAll);
+
 export default function useUnderwaterAmbience() {
   const ctxRef = useRef(null);
   const nodesRef = useRef(null);
   const bubbleTimeoutRef = useRef(null);
+  const resumeCleanupRef = useRef(null);
 
   const start = () => {
     if (ctxRef.current) return; // already running
 
+    closeAll(); // never two layers of ambience at once
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     const ctx = new AudioCtx();
     ctxRef.current = ctx;
+    liveContexts.add(ctx);
 
     // --- Layer 1: brown noise (deeper/warmer than white noise) ---
     const bufferSize = ctx.sampleRate * 4;
@@ -79,6 +95,20 @@ export default function useUnderwaterAmbience() {
     scheduleBubble();
 
     nodesRef.current = { noise, filter, lfo, lfoGain, masterGain };
+
+    // Without a click on this page yet (a returning visitor whose choice
+    // was "on"), the browser keeps the context suspended. Resume it on the
+    // first click, tap or key press.
+    if (ctx.state === "suspended") {
+      const events = ["pointerdown", "keydown", "touchend"];
+      const resume = () => {
+        events.forEach((type) => window.removeEventListener(type, resume, true));
+        if (ctxRef.current === ctx) ctx.resume().catch(() => {});
+      };
+      events.forEach((type) => window.addEventListener(type, resume, true));
+      resumeCleanupRef.current = () =>
+        events.forEach((type) => window.removeEventListener(type, resume, true));
+    }
   };
 
   const stop = () => {
@@ -87,6 +117,8 @@ export default function useUnderwaterAmbience() {
     if (!ctx || !nodes) return;
 
     clearTimeout(bubbleTimeoutRef.current);
+    resumeCleanupRef.current?.();
+    resumeCleanupRef.current = null;
 
     const { masterGain, noise, lfo } = nodes;
     const now = ctx.currentTime;
@@ -98,7 +130,8 @@ export default function useUnderwaterAmbience() {
       try {
         noise.stop();
         lfo.stop();
-        ctx.close();
+        if (ctx.state !== "closed") ctx.close().catch(() => {});
+        liveContexts.delete(ctx);
       } catch {
         // already stopped — safe to ignore
       }

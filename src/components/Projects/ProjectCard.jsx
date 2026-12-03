@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import Hood from "../Hood/Hood";
+import ProjectCover from "./ProjectCovers";
 import "./ProjectCard.css";
 
 export default function ProjectCard({ project, index }) {
@@ -72,10 +72,11 @@ export default function ProjectCard({ project, index }) {
     >
       <div className="project-card__showcase">
         <div className="project-card__frame">
-          {index === 0 && (
-            <Hood note="A preconnect hint is injected when the card scrolls into view; the sandboxed iframe mounts only after 80 ms of hover intent, then stays mounted so it never reloads." />
-          )}
-          {imageFailed || !project.image ? (
+          {project.cover ? (
+            <div className="project-card__cover" role="img" aria-label={`${project.title} cover illustration`}>
+              <ProjectCover cover={project.cover} />
+            </div>
+          ) : imageFailed || !project.image ? (
             // Graceful fallback so a missing/broken thumbnail never shows
             // the browser's native broken-image icon — just the project's
             // initial, styled to match the rest of the card.

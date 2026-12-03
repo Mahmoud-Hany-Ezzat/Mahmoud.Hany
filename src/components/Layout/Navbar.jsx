@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import profile from "../../data/profile";
-import useHoodMode from "../../hooks/useHoodMode";
 import "./Navbar.css";
 
 const LINKS = [
@@ -14,22 +13,6 @@ const LINKS = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hoodOn, toggleHood] = useHoodMode();
-
-  const hoodButton = (className, onDone) => (
-    <button
-      type="button"
-      className={className}
-      aria-pressed={hoodOn}
-      onClick={() => {
-        toggleHood();
-        onDone?.();
-      }}
-    >
-      <span aria-hidden="true">&lt;/&gt;</span> Under the hood
-    </button>
-  );
-
   return (
     <>
       <nav className="navbar">
@@ -43,10 +26,9 @@ export default function Navbar() {
               <a href={l.href}>{l.label}</a>
             </li>
           ))}
-          <li>{hoodButton("navbar__hood")}</li>
           <li>
             <a href={profile.resume} className="navbar__cv" download>
-              Résumé ↓
+              Resume ↓
             </a>
           </li>
         </ul>
@@ -99,15 +81,8 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.05 + LINKS.length * 0.05 }}
               >
-                {hoodButton("navbar__hood navbar__hood--mobile", () => setMenuOpen(false))}
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 + LINKS.length * 0.05 }}
-              >
                 <a href={profile.resume} download onClick={() => setMenuOpen(false)}>
-                  Résumé ↓
+                  Resume ↓
                 </a>
               </motion.li>
             </ul>

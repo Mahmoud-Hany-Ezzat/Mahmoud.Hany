@@ -1,5 +1,6 @@
 .sec-demo {
   position: relative;
+  border-radius: 18px;
   margin-top: var(--sp-5);
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid rgba(240, 149, 94, 0.35);
@@ -32,22 +33,145 @@
   line-height: 1.65;
 }
 
-.sec-demo__label {
-  display: block;
-  margin-bottom: 0.4rem;
-  color: var(--foam-dim);
+.sec-demo__head {
+  padding-right: 330px; /* room for the shark and its speech bubble */
+}
+
+/* Numbered steps: pick, type, see. */
+.sec-demo__step {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.4rem 0 0.7rem;
+  color: #e8f5fb;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.sec-demo__step span {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid rgba(240, 149, 94, 0.6);
+  border-radius: 50%;
+  color: #f0955e;
+  font-size: 0.66rem;
+}
+
+/* ---------- attack cards ---------- */
+.sec-demo__attacks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.sec-demo__attack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.9rem 0.95rem 0.8rem;
+  border: 1px solid rgba(240, 149, 94, 0.35);
+  border-radius: 12px;
+  background: rgba(240, 149, 94, 0.05);
+  color: #e8f5fb;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-drift),
+    background var(--dur-fast) var(--ease-drift),
+    transform var(--dur-fast) var(--ease-drift),
+    box-shadow var(--dur-fast) var(--ease-drift);
+}
+
+.sec-demo__attack:hover {
+  border-color: #f0955e;
+  background: rgba(240, 149, 94, 0.1);
+  box-shadow: 0 10px 26px -12px rgba(240, 149, 94, 0.55);
+  transform: translateY(-2px);
+}
+
+.sec-demo__attack[aria-pressed="true"] {
+  border-color: #ff6b4a;
+  background: rgba(255, 107, 74, 0.14);
+}
+
+.sec-demo__attack-tag {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(240, 149, 94, 0.18);
+  color: #f6b58e;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sec-demo__attack-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.sec-demo__attack-desc {
+  color: var(--foam-dim);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.sec-demo__attack-code {
+  display: block;
+  width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.4rem 0.55rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(1, 7, 16, 0.6);
+  color: #f6c7a8;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sec-demo__attack-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: #f0955e;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.sec-demo__attack-cta span {
+  font-size: 0.6rem;
+  transition: transform var(--dur-fast) var(--ease-drift);
+}
+
+.sec-demo__attack:hover .sec-demo__attack-cta span {
+  transform: translateX(3px);
+}
+
+/* ---------- your own message ---------- */
+.sec-demo__field {
+  position: relative;
 }
 
 .sec-demo__input {
   display: block;
   width: 100%;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 4.5rem 0.75rem 0.9rem;
   border: 1px solid rgba(216, 236, 250, 0.25);
-  border-radius: 0;
+  border-radius: 10px;
   background: rgba(1, 7, 16, 0.6);
   color: #e8f5fb;
   font-family: var(--font-mono);
@@ -62,41 +186,30 @@
   box-shadow: 0 0 0 3px rgba(63, 232, 211, 0.15);
 }
 
-.sec-demo__samples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.7rem;
-}
-
-.sec-demo__samples button {
-  min-height: 32px;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid rgba(240, 149, 94, 0.45);
+.sec-demo__clear {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  min-height: 30px;
+  padding: 0 0.7rem;
+  border: 1px solid rgba(216, 236, 250, 0.25);
   border-radius: 999px;
-  background: transparent;
-  color: #f0b48e;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-drift), color var(--dur-fast) var(--ease-drift);
-}
-
-.sec-demo__samples button:hover {
-  background: #f0955e;
-  color: #010710;
-}
-
-.sec-demo__samples .sec-demo__clear {
-  border-color: rgba(216, 236, 250, 0.25);
+  background: rgba(6, 26, 48, 0.9);
   color: var(--foam-dim);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+.sec-demo__clear:hover {
+  border-color: var(--bioluminescence);
+  color: var(--bioluminescence);
 }
 
 .sec-demo__panels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
-  margin-top: 1.2rem;
 }
 
 .sec-demo__panel {
@@ -143,6 +256,35 @@
 .sec-demo__verdict.is-threat {
   border-color: #f0955e;
   color: #f6c7a8;
+}
+
+.sec-demo__note {
+  max-width: 70ch;
+  margin: 0.9rem 0 0;
+  color: rgba(216, 236, 250, 0.55);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .sec-demo {
+    margin-top: calc(var(--sp-5) + 1.5rem);
+  }
+
+  /* Only the lines beside the shark need to make room for it. */
+  .sec-demo__head {
+    padding-right: 0;
+  }
+
+  .sec-demo__eyebrow,
+  .sec-demo__head h3 {
+    display: block;
+    padding-right: 110px;
+  }
+
+  .sec-demo__attacks {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {

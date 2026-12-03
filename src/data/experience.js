@@ -1,4 +1,4 @@
-// Most recent role first. Mirrors the résumé (public/Mahmoud-Hany-Resume.pdf);
+// Most recent role first. Mirrors the resume (public/Mahmoud-Hany-Resume.pdf);
 // keep the two in sync when either changes.
 const experience = [
   {

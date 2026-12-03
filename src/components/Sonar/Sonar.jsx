@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import useInView from "../../hooks/useInView";
-import Hood from "../Hood/Hood";
 import "./Sonar.css";
 
 // A simplified, honest diagram of how a real-time message moves through the
-// systems Mahmoud builds. Every claim below comes from the résumé.
+// systems Mahmoud builds. Every claim below comes from the resume.
 const NODES = [
   {
     id: "client",
@@ -95,7 +94,6 @@ export default function Sonar() {
   return (
     <div className="sonar" ref={viewRef}>
       <figure className="sonar__screen">
-        <Hood align="bottom" note="Pure SVG + SMIL, no canvas. Each contact is a keyboard-focusable button, and the animations pause via svg.pauseAnimations() once the section leaves the viewport." />
         <span className="sonar__title" aria-hidden="true">
           Sonar · live chat
         </span>

@@ -2,7 +2,6 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import useInView from "../../hooks/useInView";
 import useWebGLFallback from "../../hooks/useWebGLFallback";
-import Jellyfish from "./Jellyfish";
 
 /** A field of soft, glowing plankton/bubble points drifting upward. */
 export function Plankton({ count = 400 }) {
@@ -107,7 +106,6 @@ export default function OceanScene() {
         <ambientLight intensity={0.6} />
         <LightRays />
         <Plankton count={160} />
-        <Jellyfish />
       </Canvas>
     </div>
   );

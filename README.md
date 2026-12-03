@@ -6,7 +6,7 @@
 
 An ocean-inspired portfolio. Built with depth.
 
-[GitHub](https://github.com/Mahmoud-Hanyy) · [LinkedIn](https://www.linkedin.com/in/mahmoud-hany-ezzat) · [Get in touch](mailto:mahmoud.hany.mahmoud@outlook.com)
+[GitHub](https://github.com/Mahmoud-Hany-Ezzat) · [LinkedIn](https://www.linkedin.com/in/mahmoud-hany-ezzat) · [Get in touch](mailto:mahmoud.hany.mahmoud@outlook.com)
 
 </div>
 

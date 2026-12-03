@@ -1,4 +1,7 @@
-// `image` = static thumbnail shown by default.
+// `cover` = the hand-built SVG cover shown by default (see
+//   components/Projects/ProjectCovers.jsx). `image` is only used when a
+//   project has no cover.
+// `image` = static thumbnail fallback.
 //   - Balady Cafe uses the site's own official OG preview image (found live
 //     on the site at /assets/images/og-image.jpg) rather than a local file,
 //     since no screenshot has been captured yet — this avoids a broken
@@ -17,13 +20,14 @@
 const projects = [
   {
     id: "balady-cafe",
+    cover: "balady",
     title: "Balady Cafe",
     tagline:
       "Bilingual website for an Egyptian ahwa (traditional coffeehouse) at Cleopatra Mall, Sharm El Sheikh.",
     stack: ["HTML", "CSS", "JavaScript", "Vercel"],
     image: "https://balady-cafe.vercel.app/assets/images/og-image.jpg",
     url: "https://balady-cafe.vercel.app/",
-    repo: "https://github.com/Mahmoud-Hanyy/Balady-Cafe",
+    repo: "https://github.com/Mahmoud-Hany-Ezzat/Balady-Cafe",
     report: {
       brief:
         "A real coffeehouse needed a site that feels like a local ahwa, not a generic café template, for Arabic and English speakers alike.",
@@ -39,13 +43,14 @@ const projects = [
   },
   {
     id: "nova",
+    cover: "nova",
     title: "Nova",
     tagline:
       "Product page for a concept running shoe, built around a live 3D model. An independent concept, not affiliated with New Balance.",
     stack: ["Next.js", "React Three Fiber", "Three.js", "drei"],
     image: "/images/projects/nova.jpg",
     url: "https://nova-woad-gamma.vercel.app/",
-    repo: "https://github.com/Mahmoud-Hanyy/Nova",
+    repo: "https://github.com/Mahmoud-Hany-Ezzat/Nova",
     report: {
       brief:
         "Make a product page where the 3D model does the explaining: the camera should go to whatever part of the shoe you're reading about.",

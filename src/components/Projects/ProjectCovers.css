@@ -1,0 +1,231 @@
+/* Project covers fill the card frame; sizes scale with the frame (cqw). */
+.pcover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.pcover__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pcover__text {
+  position: absolute;
+  top: 9cqh;
+  left: 6cqw;
+  display: flex;
+  max-width: 55cqw;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2cqh;
+}
+
+.pcover__eyebrow {
+  font-family: var(--font-mono);
+  font-size: max(9px, 2.1cqw);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pcover__title {
+  font-family: var(--font-display);
+  font-size: max(18px, 6.4cqw);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* "Hover for live preview" tag, bottom-left. */
+.pcover__hint {
+  position: absolute;
+  bottom: 5cqh;
+  left: 6cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.7cqw);
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(4px);
+}
+
+.pcover__hint span {
+  color: #7dffb0;
+  font-size: 0.6em;
+  animation: pcover-pulse 1.8s ease-in-out infinite;
+}
+
+/* ---------- Balady Cafe ---------- */
+.pcover--balady {
+  color: #fbeedd;
+}
+
+.pcover--balady .pcover__eyebrow {
+  color: #f3c77a;
+}
+
+.pcover__arabic {
+  margin-top: 0.6cqh;
+  color: #ffd892;
+  font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", "Segoe UI", serif;
+  font-size: max(30px, 11.5cqw);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 0 24px rgba(255, 179, 71, 0.45);
+}
+
+.pcover__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.2cqh;
+}
+
+.pcover__chips span {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(243, 199, 122, 0.45);
+  border-radius: 999px;
+  color: #f8dcae;
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.6cqw);
+}
+
+.pcover__steam path {
+  opacity: 0;
+  animation: pcover-steam 3.6s ease-in-out infinite;
+}
+
+.pcover__steam path:nth-child(2) { animation-delay: -1.2s; }
+.pcover__steam path:nth-child(3) { animation-delay: -2.4s; }
+
+.pcover__lantern {
+  animation: pcover-swing 5s ease-in-out infinite alternate;
+}
+
+/* ---------- Nova ---------- */
+.pcover--nova {
+  color: #f4f1ff;
+}
+
+.pcover--nova .pcover__eyebrow {
+  color: #c9b8ff;
+}
+
+.pcover__title--nova {
+  font-family: var(--font-body);
+  font-size: max(34px, 15cqw);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(100deg, #ffffff 30%, #c9b8ff 60%, #ff5fa2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pcover__stars circle {
+  fill: #ffffff;
+  animation: pcover-twinkle 4s ease-in-out infinite alternate;
+}
+
+.pcover__shoe {
+  animation: pcover-float 6s ease-in-out infinite alternate;
+}
+
+/* Three colourways cross-fade in turn, each shown for ~3 s. */
+.pcover__colorway {
+  animation: pcover-colorway 9s linear infinite;
+}
+
+.pcover__swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.4cqh;
+}
+
+.pcover__swatches span {
+  width: max(10px, 2.4cqw);
+  height: max(10px, 2.4cqw);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw-a), var(--sw-b));
+  box-shadow: 0 0 0 2px transparent;
+  animation: pcover-swatch 9s linear infinite;
+}
+
+.pcover__swatches em {
+  margin-left: 0.2rem;
+  color: rgba(244, 241, 255, 0.7);
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.6cqw);
+  font-style: normal;
+}
+
+/* Touch screens can't hover, so the hint would mislead. */
+@media (hover: none) {
+  .pcover__hint { display: none; }
+}
+
+/* Small covers keep only the essentials. */
+@container (max-width: 380px) {
+  .pcover__chips span:nth-child(2),
+  .pcover__swatches em {
+    display: none;
+  }
+}
+
+/* ---------- motion ---------- */
+@keyframes pcover-pulse {
+  50% { opacity: 0.35; }
+}
+
+@keyframes pcover-steam {
+  0% { opacity: 0; transform: translateY(14px); }
+  35% { opacity: 0.55; }
+  100% { opacity: 0; transform: translateY(-22px); }
+}
+
+@keyframes pcover-swing {
+  from { transform: translate(590px, 0) rotate(-4deg); }
+  to { transform: translate(590px, 0) rotate(4deg); }
+}
+
+@keyframes pcover-twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+@keyframes pcover-float {
+  from { transform: translate(270px, 140px) rotate(-5deg) scale(1.1); }
+  to { transform: translate(270px, 124px) rotate(-2deg) scale(1.1); }
+}
+
+@keyframes pcover-colorway {
+  0%, 30% { opacity: 1; }
+  36%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pcover-swatch {
+  0%, 30% { box-shadow: 0 0 0 2px #ffffff; transform: scale(1.15); }
+  36%, 94% { box-shadow: 0 0 0 2px transparent; transform: scale(1); }
+  100% { box-shadow: 0 0 0 2px #ffffff; transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcover *,
+  .pcover__hint span {
+    animation: none !important;
+  }
+
+  .pcover__steam path { opacity: 0.45; }
+  .pcover__colorway:not(:first-child) { opacity: 0; }
+}
