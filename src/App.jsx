@@ -4,6 +4,7 @@ import About from "./components/About/About";
 import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
 import Projects from "./components/Projects/Projects";
+import Content from "./components/Content/Content";
 import Contact from "./components/Contact/Contact";
 import SystemView from "./components/Sonar/SystemView";
 import DepthGauge from "./components/DepthGauge/DepthGauge";
@@ -35,8 +36,10 @@ export default function App() {
         <Skills marker="03 / Skills" />
         <SectionDivider index="04" label="About" />
         <About marker="04 / About" />
-        <SectionDivider index="05" label="Contact" />
-        <Contact marker="05 / Contact" />
+        <SectionDivider index="05" label="Content" />
+        <Content marker="05 / Content" />
+        <SectionDivider index="06" label="Contact" />
+        <Contact marker="06 / Contact" />
       </main>
     </>
   );

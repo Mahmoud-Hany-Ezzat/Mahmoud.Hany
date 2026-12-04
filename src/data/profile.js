@@ -12,6 +12,15 @@ const profile = {
   githubHandle: "Mahmoud-Hany-Ezzat",
   linkedin: "https://www.linkedin.com/in/mahmoud-hany-ezzat",
   linkedinHandle: "mahmoud-hany-ezzat",
+  // Pseudo: the programming-tutorial channel.
+  pseudo: {
+    name: "Pseudo",
+    handle: "@pseudo.explains",
+    slogan: "It's not hard, just badly explained.",
+    logo: "/pseudo-logo.svg",
+  },
+  tiktok: "https://www.tiktok.com/@pseudo.explains",
+  instagram: "https://www.instagram.com/pseudo.explains/",
   resume: "/Mahmoud-Hany-Resume.pdf",
   stats: [
     { value: "2", unit: "yrs", label: "Building production web apps" },
