@@ -1,112 +1,107 @@
-import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
 import useInView from "../../hooks/useInView";
-import useWebGLFallback from "../../hooks/useWebGLFallback";
 
-/** A field of soft, glowing plankton/bubble points drifting upward. */
-export function Plankton({ count = 400 }) {
-  const pointsRef = useRef(null);
+/**
+ * The hero backdrop: slanted light shafts (CSS) and drifting plankton drawn
+ * on a 2D canvas. It replaces a three.js scene that cost ~880 KB to show the
+ * same thing. The canvas only animates while the hero is on screen.
+ */
 
-  const positions = useMemo(() => {
-    const arr = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 18;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 12;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 10;
-    }
-    return arr;
-  }, [count]);
+const COUNT = 160;
+const FOV = 8; // virtual camera distance; nearer plankton draw bigger
 
-  useFrame((state, delta) => {
-    if (!pointsRef.current) return;
-    const posAttr = pointsRef.current.geometry.attributes.position;
-    for (let i = 0; i < count; i++) {
-      const idx = i * 3 + 1;
-      posAttr.array[idx] += delta * 0.25;
-      if (posAttr.array[idx] > 6) posAttr.array[idx] = -6;
-    }
-    posAttr.needsUpdate = true;
-    pointsRef.current.rotation.y += delta * 0.01;
-  });
-
-  return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={positions}
-          itemSize={3}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.045}
-        color="#3FE8D3"
-        transparent
-        opacity={0.75}
-        sizeAttenuation
-        depthWrite={false}
-      />
-    </points>
-  );
-}
-
-/** Slanted volumetric-looking light shafts, like sun piercing the surface. */
-function LightRays() {
-  const groupRef = useRef(null);
-  useFrame((state) => {
-    if (!groupRef.current) return;
-    groupRef.current.rotation.z =
-      Math.sin(state.clock.elapsedTime * 0.05) * 0.03;
-  });
-
-  const rays = useMemo(() => [-3, -1, 1.5, 3.5], []);
-
-  return (
-    <group ref={groupRef} rotation={[0, 0, -0.25]}>
-      {rays.map((x, i) => (
-        <mesh key={i} position={[x, 2, -4]}>
-          <planeGeometry args={[0.9, 14]} />
-          <meshBasicMaterial
-            color="#9fe8ff"
-            transparent
-            opacity={0.06}
-            depthWrite={false}
-          />
-        </mesh>
-      ))}
-    </group>
-  );
+function makePlankton() {
+  return Array.from({ length: COUNT }, () => ({
+    x: (Math.random() - 0.5) * 18,
+    y: (Math.random() - 0.5) * 12,
+    z: (Math.random() - 0.5) * 10,
+  }));
 }
 
 export default function OceanScene() {
-  // Avoid running the Hero and Descent WebGL loops at the same time when
-  // they meet near the fold. Start and stop each scene at its viewport edge.
   const [containerRef, inView] = useInView("0px");
-  const { unavailable, onCreated } = useWebGLFallback();
+  const canvasRef = useRef(null);
+  const plankton = useRef(null);
 
-  if (unavailable) return null;
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!ctx) return undefined;
+    plankton.current ??= makePlankton();
+    if (!performance.getEntriesByName?.("3d-ready").length) performance.mark?.("3d-ready");
+
+    let width = 0;
+    let height = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const draw = (delta, angle) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#3fe8d3";
+      const scale = height / 9; // world units → pixels, roughly the old camera
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      for (const p of plankton.current) {
+        p.y += delta * 0.25;
+        if (p.y > 6) p.y = -6;
+        // Slow turn around the vertical axis, then a simple perspective.
+        const x = p.x * cos + p.z * sin;
+        const z = -p.x * sin + p.z * cos;
+        const depth = FOV - z;
+        if (depth <= 0.5) continue;
+        const k = FOV / depth;
+        const sx = width / 2 + x * scale * k;
+        const sy = height / 2 - p.y * scale * k;
+        if (sx < -4 || sx > width + 4 || sy < -4 || sy > height + 4) continue;
+        // Fog: distant plankton fade into the water.
+        ctx.globalAlpha = Math.max(0, Math.min(1, (16 - depth) / 10)) * 0.6;
+        const r = Math.max(0.6, 1.6 * k);
+        ctx.fillRect(sx - r / 2, sy - r / 2, r, r);
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!inView || reduced) {
+      draw(0, 0);
+      return () => ro.disconnect();
+    }
+
+    let frame = 0;
+    let last = performance.now();
+    let angle = 0;
+    const tick = (now) => {
+      const delta = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      angle += delta * 0.01;
+      draw(delta, angle);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
+  }, [inView]);
 
   return (
-    <div ref={containerRef} style={{ width: "100%", height: "100%" }}>
-      <Canvas
-        className="ocean-scene__canvas"
-        onCreated={onCreated}
-        fallback={null}
-        camera={{ position: [0, 0, 8], fov: 55 }}
-        // Follow the cursor anywhere on the page, not just over the canvas
-        // (the canvas sits behind the hero text with pointer-events off).
-        eventSource={document.getElementById("root")}
-        eventPrefix="client"
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
-        frameloop={inView ? "always" : "never"}
-      >
-        <fog attach="fog" args={["#0a2e4d", 6, 16]} />
-        <ambientLight intensity={0.6} />
-        <LightRays />
-        <Plankton count={160} />
-      </Canvas>
+    <div ref={containerRef} className="ocean-scene">
+      <div className="ocean-scene__rays">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+      <canvas ref={canvasRef} className="ocean-scene__canvas" />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import useLiteExperience from "../../hooks/useLiteExperience";
 import useAfterFirstPaint from "../../hooks/useAfterFirstPaint";

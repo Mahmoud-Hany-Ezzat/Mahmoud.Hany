@@ -1,3 +1,4 @@
+import { LazyMotion, domAnimation } from "framer-motion";
 import Navbar from "./components/Layout/Navbar";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
@@ -19,8 +20,9 @@ export default function App() {
   const lite = useLiteExperience();
   const { progress, meters } = useScrollDepth();
 
+  // m.* components share one small feature set instead of the full motion bundle.
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       {!lite && <CursorRipples />}
       <Navbar />
       <DepthGauge progress={progress} meters={meters} />
@@ -41,6 +43,6 @@ export default function App() {
         <SectionDivider index="06" label="Contact" />
         <Contact marker="06 / Contact" />
       </main>
-    </>
+    </LazyMotion>
   );
 }

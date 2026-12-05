@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 // One shared promise: resolves once the page has fully loaded *and* the main
-// thread is idle. The 3D bundle (~880 KB of three.js) is requested only after
-// that, so the text, sonar and buttons never wait on WebGL.
+// thread is idle. The backdrop bundle is requested only after
+// that, so the text, sonar and buttons never wait on it.
 let ready = false;
 let readyPromise;
 

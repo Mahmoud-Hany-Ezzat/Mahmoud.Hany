@@ -35,10 +35,46 @@
   pointer-events: none;
 }
 
-.ocean-scene__canvas {
-  width: 100% !important;
-  height: 100% !important;
+.ocean-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
   animation: hero-canvas-in 1.6s var(--ease-dive) both;
+}
+
+.ocean-scene__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Four soft light shafts, tilted and swaying slowly from the centre. */
+.ocean-scene__rays {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-14deg);
+  animation: ocean-rays-sway 40s ease-in-out infinite alternate;
+}
+
+.ocean-scene__rays span {
+  position: absolute;
+  top: calc(50% - 14.8cqh - 52cqh);
+  left: calc(50% + var(--ray-x) * 7.4cqh - 3.3cqh);
+  width: 6.7cqh;
+  height: 104cqh;
+  background: rgba(159, 232, 255, 0.05);
+}
+
+.ocean-scene__rays span:nth-child(1) { --ray-x: -3; }
+.ocean-scene__rays span:nth-child(2) { --ray-x: -1; }
+.ocean-scene__rays span:nth-child(3) { --ray-x: 1.5; }
+.ocean-scene__rays span:nth-child(4) { --ray-x: 3.5; }
+
+@keyframes ocean-rays-sway {
+  from { transform: rotate(-15.7deg); }
+  to { transform: rotate(-12.3deg); }
 }
 
 @keyframes hero-canvas-in {
@@ -447,7 +483,8 @@
   .hero__jelly-btn,
   .hero__jelly-swim.is-swimming,
   .hero__jelly-swim.is-swimming .hero__jelly-bell,
-  .ocean-scene__canvas {
+  .ocean-scene,
+  .ocean-scene__rays {
     animation: none;
   }
 }

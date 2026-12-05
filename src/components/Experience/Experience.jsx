@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Bubbles from "../Particles/Bubbles";
 import SeaLife from "../Hero/SeaLife";
 import experience from "../../data/experience";
