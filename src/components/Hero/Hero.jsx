@@ -18,12 +18,26 @@ const ease = [0.22, 1, 0.36, 1];
  */
 function JellyfishSVG() {
   const [swims, setSwims] = useState(0);
+  const [jump, setJump] = useState(0);
+
+  // Jet upward by up to 14% of its height, but never under the fixed navbar:
+  // on short screens the full jump would carry the bell behind it.
+  const swim = (event) => {
+    const svg = event.currentTarget.querySelector("svg").getBoundingClientRect();
+    const bellTop = svg.top + svg.height * (20 / 240); // bell crown in the viewBox
+    const navBottom = document.querySelector(".navbar")?.getBoundingClientRect().bottom ?? 0;
+    const room = bellTop - navBottom - 24; // keep clear of the glow and the lean
+    setJump(Math.max(0, Math.min(svg.height * 0.14, room)));
+    setSwims((n) => n + 1);
+  };
+
   return (
     <button
       type="button"
       className="hero__jelly-btn"
       aria-label="Make the jellyfish swim"
-      onClick={() => setSwims((n) => n + 1)}
+      onClick={swim}
+      style={{ "--jelly-jump": `${-jump}px` }}
     >
       <span key={swims} className={`hero__jelly-swim${swims ? " is-swimming" : ""}`}>
     <svg className="hero__jelly" viewBox="0 0 120 240" fill="none" aria-hidden="true">

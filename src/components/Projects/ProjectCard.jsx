@@ -1,59 +1,65 @@
-import { useEffect, useRef, useState } from "react";
 import { m as motion } from "framer-motion";
-import ProjectCover from "./ProjectCovers";
+import previews from "../../data/previews.json";
+import useInView from "../../hooks/useInView";
 import "./ProjectCard.css";
 
+/**
+ * A screenshot of the live site in a slim browser frame. Hover (or focus)
+ * scrolls slowly down the page; on touch screens it tours on its own while the
+ * card is on screen. Screenshots come from `npm run capture`.
+ */
+function SitePreview({ project }) {
+  const shot = previews[project.id];
+  const [ref, inView] = useInView("0px");
+  const host = project.url ? new URL(project.url).host : "";
+
+  if (!shot) {
+    return (
+      <div className="project-card__frame">
+        <div className="project-card__thumb-fallback" aria-hidden="true">
+          <div className="project-card__thumb-fallback-mark">
+            <span>{project.title.charAt(0)}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Longer pages tour for longer, at roughly the same reading speed.
+  const tour = Math.max(4, (shot.height / shot.width) * 2.6);
+
+  return (
+    <div ref={ref} className={`project-card__frame site-preview${inView ? " is-in-view" : ""}`}>
+      <div className="site-preview__bar" aria-hidden="true">
+        <span className="site-preview__dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="site-preview__url">{host}</span>
+      </div>
+      <div className="site-preview__viewport">
+        <img
+          className="site-preview__shot"
+          src={shot.src}
+          srcSet={`${shot.srcSmall} ${shot.width / 2}w, ${shot.src} ${shot.width}w`}
+          sizes="(max-width: 760px) 90vw, 50vw"
+          width={shot.width}
+          height={shot.height}
+          alt={`Screenshot of the ${project.title} website`}
+          loading="lazy"
+          decoding="async"
+          style={{ "--tour": `${tour.toFixed(1)}s` }}
+        />
+        <span className="site-preview__hint" aria-hidden="true">
+          <span>↓</span> Hover to scroll
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectCard({ project, index }) {
-  const [hovered, setHovered] = useState(false);
-  // Once true, the iframe is mounted and stays mounted for good — hovering
-  // off and back on just toggles opacity instead of tearing it down, so
-  // the embedded site never has to reload (full-page flicker fixed
-  // earlier). The iframe itself still only loads on hover-intent, not on
-  // scroll-into-view — eagerly loading every project's full external site
-  // (one of which is itself a Three.js app) for every visitor who merely
-  // scrolls past would work against the "reduce overall weight" goal. The
-  // actual latency fix is the preconnect hint below: the browser opens
-  // the connection (DNS + TLS) as soon as the card is in view, so by the
-  // time someone hovers, only the page content itself has to load.
-  const [primed, setPrimed] = useState(false);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
-  const primeTimeout = useRef(null);
-
-  useEffect(() => () => clearTimeout(primeTimeout.current), []);
-
-  const preconnect = () => {
-    if (!project.url || document.querySelector(`link[href="${project.url}"]`))
-      return;
-    try {
-      const origin = new URL(project.url).origin;
-      if (document.querySelector(`link[data-preconnect="${origin}"]`)) return;
-      const link = document.createElement("link");
-      link.rel = "preconnect";
-      link.href = origin;
-      link.crossOrigin = "anonymous";
-      link.dataset.preconnect = origin;
-      document.head.appendChild(link);
-    } catch {
-      // malformed URL — skip the hint, hover still works normally
-    }
-  };
-
-  const startHover = () => {
-    setHovered(true);
-    // Small hover-intent delay: a quick mouse pass over the card (e.g.
-    // while scrolling) shouldn't kick off a network request for an
-    // iframe the person never meant to look at.
-    if (!primed) {
-      primeTimeout.current = setTimeout(() => setPrimed(true), 80);
-    }
-  };
-
-  const stopHover = () => {
-    setHovered(false);
-    clearTimeout(primeTimeout.current);
-  };
-
   return (
     <motion.article
       className="project-card"
@@ -63,63 +69,10 @@ export default function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      onViewportEnter={preconnect}
-      onMouseEnter={startHover}
-      onMouseLeave={stopHover}
-      onFocus={startHover}
-      onBlur={stopHover}
       tabIndex={0}
     >
       <div className="project-card__showcase">
-        <div className="project-card__frame">
-          {project.cover ? (
-            <div className="project-card__cover" role="img" aria-label={`${project.title} cover illustration`}>
-              <ProjectCover cover={project.cover} />
-            </div>
-          ) : imageFailed || !project.image ? (
-            // Graceful fallback so a missing/broken thumbnail never shows
-            // the browser's native broken-image icon — just the project's
-            // initial, styled to match the rest of the card.
-            <div className="project-card__thumb-fallback" aria-hidden="true">
-              <div className="project-card__thumb-fallback-mark">
-                <span>{project.title.charAt(0)}</span>
-              </div>
-              <span className="project-card__thumb-fallback-label">
-                Preview on hover
-              </span>
-            </div>
-          ) : (
-            <img
-              src={project.image}
-              alt={`Screenshot of ${project.title}`}
-              className="project-card__thumb"
-              loading="lazy"
-              onError={() => setImageFailed(true)}
-            />
-          )}
-
-          {primed && project.url && (
-            <div
-              className={`project-card__preview ${hovered ? "is-visible" : ""}`}
-            >
-              {/* The preview never captures scrolling or pointer input. */}
-              <iframe
-                title={`${project.title} live preview`}
-                src={project.url}
-                loading="lazy"
-                onLoad={() => setIframeLoaded(true)}
-                className="project-card__iframe"
-                sandbox="allow-scripts allow-same-origin"
-              />
-              {!iframeLoaded && (
-                <div className="project-card__preview-loading">
-                  surfacing preview…
-                </div>
-              )}
-            </div>
-          )}
-
-        </div>
+        <SitePreview project={project} />
 
         <div className="project-card__links">
           {project.url && (

@@ -1,0 +1,20 @@
+{
+  "vip-brina": {
+    "src": "/images/projects/vip-brina.webp",
+    "srcSmall": "/images/projects/vip-brina-480.webp",
+    "width": 960,
+    "height": 3000
+  },
+  "balady-cafe": {
+    "src": "/images/projects/balady-cafe.webp",
+    "srcSmall": "/images/projects/balady-cafe-480.webp",
+    "width": 960,
+    "height": 3000
+  },
+  "nova": {
+    "src": "/images/projects/nova.webp",
+    "srcSmall": "/images/projects/nova-480.webp",
+    "width": 960,
+    "height": 3000
+  }
+}

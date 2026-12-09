@@ -308,6 +308,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Short screens: sit the jellyfish a little lower (same size) so its swim
+   has headroom under the navbar. */
+@media (min-width: 641px) and (max-height: 780px) {
+  .hero__jelly-btn {
+    top: 58%;
+  }
+}
+
 .hero__jelly-btn:hover .hero__jelly {
   filter: drop-shadow(0 0 22px rgba(63, 232, 211, 0.95)) brightness(1.25);
 }
@@ -339,7 +347,7 @@
 
 @keyframes hero-jelly-swim {
   0% { transform: translateY(0); filter: brightness(1); }
-  25% { transform: translateY(-14%); filter: brightness(1.8); }
+  25% { transform: translateY(var(--jelly-jump, -14%)); filter: brightness(1.8); }
   100% { transform: translateY(0); filter: brightness(1); }
 }
 
@@ -409,7 +417,7 @@
 
   /* Jellyfish floats in the upper half; the copy sits below it. */
   .hero__stage {
-    top: 9%;
+    top: 12%;
     right: 0;
     bottom: auto;
     left: 0;
