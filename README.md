@@ -18,15 +18,19 @@ Scrolling down the page is a dive down the stack. A live depth gauge tracks the 
 
 ### What's inside
 
-- **Hero:** an animated SVG jellyfish over drifting plankton (2D canvas) and light rays (CSS)
+- **Hero:** an SVG jellyfish over drifting plankton (2D canvas) and light rays (CSS). Click it and it swims.
 - **System view:** a sonar diagram of how I build real-time features, following one message from screen to screen
-- **Experience, Projects, Skills, About:** work history, live project previews and the stack by depth
+- **Experience:** four roles, from Elandia Fulfillment back to iSchool
+- **Projects:** VIP Brina Liveaboard, Balady Cafe and Nova, each with a dive report. A screenshot of the live site sits in a browser frame and scrolls down the page on hover (on its own on touch screens).
+- **Skills and About:** the stack by depth, and who I am
 - **Content:** Pseudo, my programming-tutorial channel on TikTok and Instagram
-- **Ambient sound:** optional, chosen on first visit and remembered
+- **Contact:** a security demo with a shark on guard. Try an XSS or SQL-injection payload and the shark spots it, all in the browser.
+- **Along the way:** section dividers, schools of fish and drifting sea life, and optional ambient sound (chosen on first visit and remembered)
 
 ### Performance
 
 - No 3D engine: the backdrop is a ~2 KB canvas script, loaded after first paint
+- Project previews are static WebP screenshots (30–160 KB, lazy-loaded, smaller on phones) instead of embedded live sites
 - Framer Motion loads only the features it uses (`LazyMotion` + `domAnimation`)
 - Fonts load without blocking first paint
 - Animations pause off-screen and respect `prefers-reduced-motion`
@@ -48,6 +52,17 @@ npm run preview
 ```
 
 Production output: `dist/`. Vercel is configured in [vercel.json](./vercel.json).
+
+### Update a project
+
+Project details live in [src/data/projects.js](./src/data/projects.js). When a project's live site changes, re-take its screenshot:
+
+```powershell
+npm run capture            # every project
+npm run capture -- nova    # one project, by id
+```
+
+This opens each project's `url` in the Edge or Chrome already installed (set `BROWSER_PATH` to use another), saves WebP screenshots to `public/images/projects/` and their sizes to `src/data/previews.json`. Sites with a pinned centrepiece, like Nova's 3D viewer, are captured one screen at a time and stacked.
 
 ---
 
