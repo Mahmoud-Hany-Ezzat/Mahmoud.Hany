@@ -52,20 +52,21 @@ const projects = [
     id: "nova",
     title: "Nova",
     tagline:
-      "Product page for a concept running shoe, built around a live 3D model. An independent concept, not affiliated with New Balance.",
-    stack: ["Next.js", "React Three Fiber", "Three.js", "drei"],
+      "Product page and 3D configurator for a concept road-running shoe. An independent concept, not affiliated with New Balance.",
+    stack: ["Next.js", "React Three Fiber", "Three.js", "drei", "CSS"],
     url: "https://nova-woad-gamma.vercel.app/",
     repo: "https://github.com/Mahmoud-Hany-Ezzat/Nova",
     report: {
       brief:
         "Make a product page where the 3D model does the explaining: the camera should go to whatever part of the shoe you're reading about.",
       built: [
-        "Pinned 3D viewer beside the buy box; colorways recolour the model in place",
-        "Scroll-scrubbed camera driven by a small requestAnimationFrame tracker",
-        "Next.js App Router with server-rendered sections and one product data module",
+        "Drag, arrow keys or turn buttons spin the shoe with inertia; four part views fly the camera to the upper, midsole, heel or outsole",
+        "Scroll chapters move the camera to the part each one describes",
+        "Colorways fade the model's four material tints in place, and the studio panel shifts to match",
+        "Buy box with a sticky bar that slides up once the launch button scrolls away",
       ],
       notes:
-        "The 3D experience is client-only and split from the initial render, so copy and images arrive first. Draco decoder is self-hosted.",
+        "Prerendered static page. The WebGL scene is a client-only chunk, the Draco model (about 550 KB) and decoder are preloaded in parallel with the JavaScript, and the canvas stops rendering once it scrolls out of view.",
     },
   },
 

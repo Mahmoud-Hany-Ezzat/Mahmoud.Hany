@@ -45,12 +45,13 @@ async function stitch(page, height) {
     await page.evaluate((y) => window.scrollTo(0, y), top);
     await wait(1500); // let the scroll-driven 3D camera settle
     if (top > 0) {
-      // Pinned headers would repeat in every screen: show them only once.
+      // Pinned bars (a header, a sticky buy bar) would repeat in every
+      // screen: show them only in the first.
       await page.evaluate(() => {
         for (const el of document.querySelectorAll("body *")) {
           const style = getComputedStyle(el);
           const rect = el.getBoundingClientRect();
-          if ((style.position === "fixed" || style.position === "sticky") && rect.top <= 10 && rect.height < 150) {
+          if ((style.position === "fixed" || style.position === "sticky") && rect.height < 150) {
             el.style.visibility = "hidden";
           }
         }
