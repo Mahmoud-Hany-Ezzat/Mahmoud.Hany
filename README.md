@@ -8,6 +8,10 @@ An ocean-inspired portfolio. Built with depth.
 
 [Live site](https://mahmoud-hany.vercel.app) · [GitHub](https://github.com/Mahmoud-Hany-Ezzat) · [LinkedIn](https://www.linkedin.com/in/mahmoud-hany-ezzat) · [Get in touch](mailto:mahmoud.hany.mahmoud@outlook.com)
 
+<br/><br/>
+
+<a href="https://mahmoud-hany.vercel.app"><img src="docs/preview.webp" width="100%" alt="The portfolio's hero: a glowing SVG jellyfish beside the name Mahmoud Hany, over deep-blue water with light rays and a depth gauge" /></a>
+
 </div>
 
 ---
