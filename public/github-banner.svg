@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Mahmoud Hany, Software Engineer, 2+ years experience">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#140d2b"/>
+    </linearGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7DF9FF"/>
+      <stop offset="1" stop-color="#7B5CFF"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3FE8D3"/>
+      <stop offset="0.5" stop-color="#7B5CFF"/>
+      <stop offset="1" stop-color="#C850C0"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7DF9FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#7DF9FF" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#7DF9FF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7B5CFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7B5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7DF9FF" stroke-opacity="0.05"/>
+    </pattern>
+    <filter id="glow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect width="1200" height="300" rx="16"/></clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+    .sans { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    .beam { animation: sweep 7s linear infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes sweep { from { transform: translateX(-320px); } to { transform: translateX(1200px); } }
+    @media (prefers-reduced-motion: reduce) { .cursor, .beam { animation: none; } }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#grid)"/>
+    <ellipse cx="600" cy="160" rx="440" ry="150" fill="url(#halo)"/>
+    <rect class="beam" x="0" y="0" width="320" height="300" fill="url(#beam)"/>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="298" rx="16" fill="none" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="2"/>
+
+  <g fill="none" stroke="#3FE8D3" stroke-opacity="0.45" stroke-width="2">
+    <path d="M40 70V40H70"/>
+    <path d="M1130 40H1160V70"/>
+    <path d="M40 230V260H70"/>
+    <path d="M1130 260H1160V230"/>
+  </g>
+
+  <text x="600" y="92" text-anchor="middle" class="mono" font-size="17" fill="#3FE8D3" fill-opacity="0.85">~/mahmoud-hany-ezzat $ whoami<tspan class="cursor" fill="#7DF9FF">▍</tspan></text>
+
+  <text x="600" y="172" text-anchor="middle" class="sans" font-size="76" font-weight="800" letter-spacing="1" fill="url(#name)" filter="url(#glow)">Mahmoud Hany</text>
+
+  <line x1="430" y1="200" x2="770" y2="200" stroke="#7DF9FF" stroke-opacity="0.3" stroke-dasharray="6 6"/>
+
+  <text x="600" y="238" text-anchor="middle" class="sans" font-size="19" letter-spacing="6" fill="#aab4c3">SOFTWARE ENGINEER · 2+ YEARS EXPERIENCE</text>
+
+  <text x="600" y="268" text-anchor="middle" class="mono" font-size="13" letter-spacing="2" fill="#6b7585">Alexandria, Egypt</text>
+</svg>
